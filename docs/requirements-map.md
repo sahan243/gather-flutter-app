@@ -6,7 +6,7 @@ This file translates the attached CI6330 Coursework 2 brief into a working check
 |---|---|---|
 | Entertainment and Lifestyle area | Local events and personal plans app | Explain the relationship to the assigned area |
 | Five functional screens minimum | Dashboard, Discover, Event details, My plans, Add/Edit plan | Wireframes and final screenshots |
-| Backend integration | Local Node.js REST API and Flutter plan/events clients are implemented; public HTTPS hosting remains open | Endpoint descriptions and selected code snippets |
+| Backend integration | Local Node.js REST API and Flutter plan/events clients are implemented; public HTTPS hosting and durable production persistence remain open | Endpoint descriptions and selected code snippets |
 | CRUD operations | Add/edit/delete flow uses matching client queue and server CRUD endpoints | Functional test cases and API evidence |
 | Offline feature | SQLite stores plans and pending POST/PUT/DELETE operations for later retry | Offline/online flow diagram and sync evidence |
 | State management | Riverpod AsyncNotifier reads the repository and exposes plan state | Explain providers and data flow |
@@ -17,9 +17,18 @@ This file translates the attached CI6330 Coursework 2 brief into a working check
 | Version control | Public repository created and progressive commits pushed to `main` | [Repository and history](https://github.com/sahan243/gather-flutter-app) |
 | Release APK and presentation | Android debug APK compiled; release needs a hosted HTTPS API and release signing; presentation not started | Google Drive links with required sharing access |
 
-## Decisions still to make during implementation
+## Current implementation decisions
 
-- Backend framework and hosting.
-- Event data source (seeded sample data or a suitable external source).
-- Offline conflict policy for edits made on more than one device.
-- Visual design and the app's distinctive feature, based on the student's own contribution.
+- The backend is a small Node.js service using built-in modules; hosting remains open.
+- Events currently come from a seeded sample catalogue, with a bundled offline fallback.
+- The sync queue protects unsent local edits. Multi-device conflict resolution is not implemented.
+- The distinctive feature and visual direction still need the student's own contribution and review.
+
+## Next build steps
+
+1. Review the app screens and choose a personal feature or design contribution that can be explained in the viva.
+2. Complete the implementation and capture evidence for CRUD, validation, and offline retry behavior.
+3. Choose a hosting service with durable storage, deploy the API over HTTPS, and configure a release signing key.
+4. Compile the signed release APK, prepare the student's report and presentation, then place the required deliverables in Google Drive.
+
+The current environment has no connected hosting or Google Drive setup, so those external publishing steps are not complete. The public GitHub source repository is available above.
