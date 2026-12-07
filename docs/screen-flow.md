@@ -18,6 +18,8 @@ The UI reads state from Riverpod. Discover fetches the event catalogue from the 
 
 When adding or editing a plan, the form checks saved plans and displays a same-day reminder if another plan already uses that date. This is a heads-up only: plans currently store a date without a time or duration, so the app does not claim to detect actual time overlaps.
 
+The My plans list is ordered by start date, with the nearest plans first.
+
 ```text
 Screens → Riverpod AsyncNotifier → Plan repository → SQLite cache / sync queue
                                                  ↘ REST API → server plan store

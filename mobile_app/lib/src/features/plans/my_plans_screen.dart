@@ -41,34 +41,42 @@ class MyPlansScreen extends ConsumerWidget {
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (_, __) =>
                   const Center(child: Text('Saved plans could not be loaded.')),
-              data: (plans) => plans.isEmpty
-                  ? const Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(28),
-                        child: Text(
-                          'No saved plans yet. Discover an event or add a plan of your own.',
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-                      itemCount: plans.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 10),
-                      itemBuilder: (context, index) {
-                        final plan = plans[index];
-                        return _PlanTile(
-                          plan: plan,
-                          onEdit: () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) => PlanFormScreen(existing: plan),
-                            ),
+              data: (plans) {
+                final orderedPlans = [...plans]
+                  ..sort(
+                    (first, second) =>
+                        first.startsAt.compareTo(second.startsAt),
+                  );
+                return orderedPlans.isEmpty
+                    ? const Center(
+                        child: Padding(
+                          padding: EdgeInsets.all(28),
+                          child: Text(
+                            'No saved plans yet. Discover an event or add a plan of your own.',
+                            textAlign: TextAlign.center,
                           ),
-                          onDelete: () =>
-                              ref.read(plansProvider.notifier).remove(plan.id),
-                        );
-                      },
-                    ),
+                        ),
+                      )
+                    : ListView.separated(
+                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+                        itemCount: orderedPlans.length,
+                        separatorBuilder: (_, __) => const SizedBox(height: 10),
+                        itemBuilder: (context, index) {
+                          final plan = orderedPlans[index];
+                          return _PlanTile(
+                            plan: plan,
+                            onEdit: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => PlanFormScreen(existing: plan),
+                              ),
+                            ),
+                            onDelete: () => ref
+                                .read(plansProvider.notifier)
+                                .remove(plan.id),
+                          );
+                        },
+                      );
+              },
             ),
           ),
         ],
