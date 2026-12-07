@@ -43,14 +43,15 @@ class EventDetailsScreen extends ConsumerWidget {
             SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
-                onPressed: () {
-                  ref.read(plansProvider.notifier).add(Plan(
+                onPressed: () async {
+                  await ref.read(plansProvider.notifier).add(Plan(
                     id: DateTime.now().microsecondsSinceEpoch.toString(),
                     title: event.title,
                     venue: event.venue,
                     startsAt: event.startsAt,
                     eventId: event.id,
                   ));
+                  if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Added to My plans')),
                   );

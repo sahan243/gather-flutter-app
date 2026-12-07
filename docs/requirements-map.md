@@ -6,12 +6,12 @@ This file translates the attached CI6330 Coursework 2 brief into a working check
 |---|---|---|
 | Entertainment and Lifestyle area | Local events and personal plans app | Explain the relationship to the assigned area |
 | Five functional screens minimum | Dashboard, Discover, Event details, My plans, Add/Edit plan | Wireframes and final screenshots |
-| Backend integration | REST API draft in `backend/`; client connection remains to be implemented | Endpoint descriptions and selected code snippets |
-| CRUD operations | Add/edit/delete UI is scaffolded; server supports plan CRUD; client integration remains | Functional test cases and API evidence |
-| Offline feature | SQLite and sync queue planned; not implemented yet | Offline/online flow diagram and sync evidence |
-| State management | Riverpod is used for initial in-memory plan state | Explain providers and data flow |
+| Backend integration | REST API in `backend/`; Flutter repository communicates with plan endpoints | Endpoint descriptions and selected code snippets |
+| CRUD operations | Add/edit/delete flow uses matching client queue and server CRUD endpoints | Functional test cases and API evidence |
+| Offline feature | SQLite stores plans and pending POST/PUT/DELETE operations for later retry | Offline/online flow diagram and sync evidence |
+| State management | Riverpod AsyncNotifier reads the repository and exposes plan state | Explain providers and data flow |
 | Architecture separation | UI, state/business logic, repository, local database, API client | Architecture diagram and folder explanations |
-| Custom component | To be selected during UI implementation | Screenshot and brief explanation of its purpose |
+| Custom component | Reusable event cards and plan tiles are implemented as app widgets | Screenshot and brief explanation of their purpose |
 | Validation and error handling | Validate plan fields and handle API/network failures | Test cases for invalid input and failures |
 | Technical PDF report | Prepare after implementation and testing | Required sections, figures, references and appendices |
 | Version control | Use progressive, meaningful Git commits | Repository history |

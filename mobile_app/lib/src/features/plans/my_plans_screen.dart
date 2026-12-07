@@ -10,31 +10,58 @@ class MyPlansScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final plans = ref.watch(plansProvider);
+    final plansState = ref.watch(plansProvider);
+    final synced = ref.watch(syncStatusProvider);
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: AppBar(title: const Text('My plans')),
-      body: plans.isEmpty
-          ? const Center(child: Padding(
-              padding: EdgeInsets.all(28),
-              child: Text('No saved plans yet. Discover an event or add a plan of your own.', textAlign: TextAlign.center),
-            ))
-          : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-              itemCount: plans.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 10),
-              itemBuilder: (context, index) {
-                final plan = plans[index];
-                return _PlanTile(
-                  plan: plan,
-                  onEdit: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                    builder: (_) => PlanFormScreen(existing: plan),
-                  )),
-                  onDelete: () => ref.read(plansProvider.notifier).remove(plan.id),
-                );
-              },
+      appBar: AppBar(
+        title: const Text('My plans'),
+        actions: [
+          IconButton(
+            tooltip: 'Sync plans',
+            onPressed: () => ref.read(plansProvider.notifier).syncNow(),
+            icon: const Icon(Icons.sync),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          if (!synced)
+            Container(
+              width: double.infinity,
+              color: Theme.of(context).colorScheme.secondaryContainer,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              child: const Text('Changes are saved on this device and will sync when online.'),
             ),
+          Expanded(
+            child: plansState.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, __) => const Center(child: Text('Saved plans could not be loaded.')),
+              data: (plans) => plans.isEmpty
+                  ? const Center(child: Padding(
+                      padding: EdgeInsets.all(28),
+                      child: Text('No saved plans yet. Discover an event or add a plan of your own.', textAlign: TextAlign.center),
+                    ))
+                  : ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+                      itemCount: plans.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 10),
+                      itemBuilder: (context, index) {
+                        final plan = plans[index];
+                        return _PlanTile(
+                          plan: plan,
+                          onEdit: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                            builder: (_) => PlanFormScreen(existing: plan),
+                          )),
+                          onDelete: () => ref.read(plansProvider.notifier).remove(plan.id),
+                        );
+                      },
+                    ),
+            ),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
           builder: (_) => const PlanFormScreen(),

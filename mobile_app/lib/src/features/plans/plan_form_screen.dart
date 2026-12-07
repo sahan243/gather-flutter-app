@@ -92,7 +92,7 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
     if (picked != null) setState(() => _date = picked);
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
 
     final existing = widget.existing;
@@ -105,10 +105,11 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
     );
     final controller = ref.read(plansProvider.notifier);
     if (existing == null) {
-      controller.add(plan);
+      await controller.add(plan);
     } else {
-      controller.update(plan);
+      await controller.update(plan);
     }
+    if (!mounted) return;
     Navigator.of(context).pop();
   }
 }

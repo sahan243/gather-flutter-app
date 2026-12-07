@@ -14,11 +14,11 @@ Navigation uses a Material 3 bottom bar for Dashboard, Discover, and My plans. E
 
 ## Data flow
 
-The UI reads state from Riverpod. In the next implementation stage, the plans controller will use a repository; the repository will write first to SQLite and queue mutations for the REST API. This gives the interface a local data source while offline and a retry point when the server becomes reachable.
+The UI reads state from Riverpod. The plans controller uses a repository; the repository writes first to SQLite and queues mutations for the REST API. The app retries at startup, after local changes, when it returns to the foreground, and from the sync action on My plans. This gives the interface a local data source while offline and a retry point when the server becomes reachable.
 
 ```text
-Screens → Riverpod controller → Plan repository → SQLite cache / sync queue
-                                            ↘ REST API → server plan store
+Screens → Riverpod AsyncNotifier → Plan repository → SQLite cache / sync queue
+                                                 ↘ REST API → server plan store
 ```
 
-For the current UI stage, plans are held in memory only. The SQLite and API flow is planned but not yet connected to the screens.
+Plan reads come from SQLite. New, edited, and deleted plans are written locally first, then queued as POST, PUT, or DELETE operations. The queue is retained after network or API errors and retried at app start, after local changes, on app resume, or when the user taps Sync. Remote records are merged without overwriting a local record that still has an unsynchronised change.

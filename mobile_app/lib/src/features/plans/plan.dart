@@ -13,6 +13,22 @@ class Plan {
   final DateTime startsAt;
   final String? eventId;
 
+  Map<String, Object?> toJson() => {
+        'id': id,
+        'title': title,
+        'venue': venue,
+        'startsAt': startsAt.toUtc().toIso8601String(),
+        'eventId': eventId,
+      };
+
+  factory Plan.fromJson(Map<String, dynamic> json) => Plan(
+        id: json['id'] as String,
+        title: json['title'] as String,
+        venue: json['venue'] as String,
+        startsAt: DateTime.parse(json['startsAt'] as String).toLocal(),
+        eventId: json['eventId'] as String?,
+      );
+
   Plan copyWith({String? title, String? venue, DateTime? startsAt}) {
     return Plan(
       id: id,

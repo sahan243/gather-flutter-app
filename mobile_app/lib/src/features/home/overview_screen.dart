@@ -9,7 +9,11 @@ class OverviewScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final plans = ref.watch(plansProvider);
+    final plans = ref.watch(plansProvider).when(
+      data: (value) => value,
+      loading: () => const [],
+      error: (_, __) => const [],
+    );
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
