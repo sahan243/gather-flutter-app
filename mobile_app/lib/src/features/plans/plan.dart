@@ -39,3 +39,18 @@ class Plan {
     );
   }
 }
+
+List<Plan> plansOnSameDay({
+  required Plan candidate,
+  required Iterable<Plan> plans,
+}) {
+  return plans
+      .where(
+        (plan) =>
+            plan.id != candidate.id &&
+            plan.startsAt.year == candidate.startsAt.year &&
+            plan.startsAt.month == candidate.startsAt.month &&
+            plan.startsAt.day == candidate.startsAt.day,
+      )
+      .toList(growable: false);
+}

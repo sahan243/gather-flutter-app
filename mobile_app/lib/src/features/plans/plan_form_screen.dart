@@ -38,6 +38,19 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
   @override
   Widget build(BuildContext context) {
     final isEditing = widget.existing != null;
+    final savedPlans =
+        ref.watch(plansProvider).whenOrNull(data: (plans) => plans) ??
+        const <Plan>[];
+    final sameDayPlans = plansOnSameDay(
+      candidate: Plan(
+        id: widget.existing?.id ?? '',
+        title: _title.text,
+        venue: _venue.text,
+        startsAt: _date,
+        eventId: widget.existing?.eventId,
+      ),
+      plans: savedPlans,
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(isEditing ? 'Edit plan' : 'Add a plan')),
@@ -80,6 +93,39 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
                 onTap: _chooseDate,
               ),
             ),
+            if (sameDayPlans.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.tertiaryContainer,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Row(
+                      children: [
+                        Icon(Icons.event_busy_outlined),
+                        SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'You already have plans on this date',
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    for (final plan in sameDayPlans)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text('• ${plan.title} at ${plan.venue}'),
+                      ),
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 24),
             FilledButton(
               onPressed: _save,

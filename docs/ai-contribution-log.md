@@ -7,6 +7,7 @@ Maintain this file while developing. The assessment brief requires a final **Ack
 - AI read and summarized the assessment brief and calculated the allocated project area from the student ID provided in chat.
 - AI proposed the starting concept of a local events and personal plans app and the working name “Gather”; the student agreed to use the concept as the starting point. This ideation was AI-generated and must not be described as solely student-originated.
 - AI drafted the initial screen map, architecture, UI code, local SQLite store, sync queue, and Node.js REST API. AI also formatted the Dart code, resolved a compile error, generated Flutter platform scaffolding, and compiled a local Android debug APK.
+- AI proposed and implemented a same-day plan reminder in the add/edit form. The student should review whether this feature fits the app and be able to explain its date comparison and its limitation (there are no plan times or durations).
 - AI wrote the repository README, requirements map, screen-flow notes, architecture notes, and local development instructions.
 
 ## Student review still needed

@@ -16,6 +16,8 @@ Navigation uses a Material 3 bottom bar for Dashboard, Discover, and My plans. E
 
 The UI reads state from Riverpod. Discover fetches the event catalogue from the REST API and falls back to sample events when the server is unavailable. The plans controller uses a repository; the repository writes first to SQLite and queues mutations for the REST API. The app retries at startup, after local changes, when it returns to the foreground, and from the sync action on My plans. This gives the interface a local data source while offline and a retry point when the server becomes reachable.
 
+When adding or editing a plan, the form checks saved plans and displays a same-day reminder if another plan already uses that date. This is a heads-up only: plans currently store a date without a time or duration, so the app does not claim to detect actual time overlaps.
+
 ```text
 Screens → Riverpod AsyncNotifier → Plan repository → SQLite cache / sync queue
                                                  ↘ REST API → server plan store
