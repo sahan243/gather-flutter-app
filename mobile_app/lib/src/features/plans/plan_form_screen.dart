@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../theme/app_theme.dart';
 import 'plan.dart';
 import 'plans_controller.dart';
 
@@ -53,44 +54,144 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(isEditing ? 'Edit plan' : 'Add a plan')),
+      appBar: AppBar(
+        title: Text(isEditing ? 'Edit plan' : 'New plan'),
+        backgroundColor: AppTheme.canvas,
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Text(
-              'Keep the details together.',
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [AppTheme.coral, Color(0xFFFFA66B)],
+                  begin: Alignment.bottomLeft,
+                  end: Alignment.topRight,
+                ),
+                borderRadius: BorderRadius.circular(25),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isEditing ? 'Tweak the details' : 'Make it a date',
+                          style: Theme.of(context).textTheme.titleLarge
+                              ?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w900,
+                              ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          'A little plan can make your week.',
+                          style: TextStyle(color: Colors.white.withAlpha(235)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.edit_calendar_rounded,
+                    color: Colors.white,
+                    size: 39,
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 22),
+            const _FieldLabel(
+              icon: Icons.title_rounded,
+              text: 'WHAT’S THE PLAN?',
+            ),
+            const SizedBox(height: 8),
             TextFormField(
               controller: _title,
-              decoration: const InputDecoration(labelText: 'Plan name'),
+              decoration: const InputDecoration(
+                hintText: 'e.g. Catch a film with friends',
+                prefixIcon: Icon(Icons.auto_awesome_rounded),
+              ),
               textCapitalization: TextCapitalization.sentences,
               validator: (value) => value == null || value.trim().isEmpty
                   ? 'Enter a plan name'
                   : null,
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 17),
+            const _FieldLabel(icon: Icons.place_rounded, text: 'WHERE TO?'),
+            const SizedBox(height: 8),
             TextFormField(
               controller: _venue,
-              decoration: const InputDecoration(labelText: 'Place'),
+              decoration: const InputDecoration(
+                hintText: 'Add a venue or meeting spot',
+                prefixIcon: Icon(Icons.location_on_outlined),
+              ),
               textCapitalization: TextCapitalization.words,
               validator: (value) => value == null || value.trim().isEmpty
                   ? 'Enter a place'
                   : null,
             ),
-            const SizedBox(height: 14),
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.calendar_today_outlined),
-                title: const Text('Date'),
-                subtitle: Text('${_date.day}/${_date.month}/${_date.year}'),
-                trailing: const Icon(Icons.edit_calendar_outlined),
+            const SizedBox(height: 17),
+            const _FieldLabel(
+              icon: Icons.calendar_month_rounded,
+              text: 'PICK A DATE',
+            ),
+            const SizedBox(height: 8),
+            Material(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
                 onTap: _chooseDate,
+                child: Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 46,
+                        height: 46,
+                        decoration: BoxDecoration(
+                          color: AppTheme.lilac,
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: const Icon(
+                          Icons.calendar_month_rounded,
+                          color: AppTheme.plum,
+                        ),
+                      ),
+                      const SizedBox(width: 13),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Date',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: Color(0xFF777487),
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              '${_date.day}/${_date.month}/${_date.year}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(
+                        Icons.edit_calendar_outlined,
+                        color: AppTheme.plum,
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
             if (sameDayPlans.isNotEmpty) ...[
@@ -98,7 +199,7 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.tertiaryContainer,
+                  color: const Color(0xFFFFF1DB),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
@@ -106,7 +207,10 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
                   children: [
                     const Row(
                       children: [
-                        Icon(Icons.event_busy_outlined),
+                        Icon(
+                          Icons.event_busy_outlined,
+                          color: Color(0xFFD58A17),
+                        ),
                         SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -127,9 +231,12 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
               ),
             ],
             const SizedBox(height: 24),
-            FilledButton(
+            FilledButton.icon(
               onPressed: _save,
-              child: Text(isEditing ? 'Save changes' : 'Save plan'),
+              icon: Icon(
+                isEditing ? Icons.check_rounded : Icons.bookmark_add_rounded,
+              ),
+              label: Text(isEditing ? 'Save changes' : 'Save my plan'),
             ),
           ],
         ),
@@ -167,4 +274,28 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
     if (!mounted) return;
     Navigator.of(context).pop();
   }
+}
+
+class _FieldLabel extends StatelessWidget {
+  const _FieldLabel({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Icon(icon, size: 15, color: AppTheme.teal),
+      const SizedBox(width: 6),
+      Text(
+        text,
+        style: const TextStyle(
+          fontSize: 10,
+          letterSpacing: 1.1,
+          color: Color(0xFF777487),
+          fontWeight: FontWeight.w900,
+        ),
+      ),
+    ],
+  );
 }

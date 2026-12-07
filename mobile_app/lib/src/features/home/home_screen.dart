@@ -49,13 +49,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         onDestinationSelected: (index) =>
             setState(() => _selectedIndex = index),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home_rounded),
+            label: 'Home',
+          ),
           NavigationDestination(
             icon: Icon(Icons.explore_outlined),
+            selectedIcon: Icon(Icons.explore_rounded),
             label: 'Discover',
           ),
           NavigationDestination(
             icon: Icon(Icons.bookmark_outline),
+            selectedIcon: Icon(Icons.bookmark_rounded),
             label: 'My plans',
           ),
         ],

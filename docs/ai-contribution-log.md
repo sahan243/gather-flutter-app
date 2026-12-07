@@ -11,6 +11,7 @@ Maintain this file while developing. The assessment brief requires a final **Ack
 - AI updated My plans to sort saved plans by date, with the nearest dates first.
 - AI added a configurable API data directory so a deployment can use a mounted persistent volume, and documented the remaining hosting and access-control considerations.
 - AI installed Android Studio's Flutter plugin, opened the Flutter project in a separate IDE window, started the local API and Android emulator, and ran the app on that emulator. AI documented the repeatable Android Studio steps.
+- AI redesigned the app's visual theme and updated the dashboard, Discover, event detail, My plans, and plan form screens with brighter color, category styling, richer cards, filters, and more visible date/location information. The student should review this design and adapt it with their own choices.
 - AI wrote the repository README, requirements map, screen-flow notes, architecture notes, and local development instructions.
 
 ## Student review still needed

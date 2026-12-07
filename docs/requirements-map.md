@@ -11,7 +11,7 @@ This file translates the attached CI6330 Coursework 2 brief into a working check
 | Offline feature | SQLite stores plans and pending POST/PUT/DELETE operations for later retry | Offline/online flow diagram and sync evidence |
 | State management | Riverpod AsyncNotifier reads the repository and exposes plan state | Explain providers and data flow |
 | Architecture separation | UI, state/business logic, repository, local database, API client | Architecture diagram and folder explanations |
-| Custom component | Reusable event cards and plan tiles are implemented as app widgets; the plan form warns when another saved plan has the same date | Screenshot and brief explanation of their purpose |
+| Custom component | Colorful event cards, category filters, date tiles, and reusable plan cards are implemented as app widgets; the plan form warns when another saved plan has the same date | Screenshot and brief explanation of their purpose |
 | Validation and error handling | Validate plan fields and handle API/network failures | Test cases for invalid input and failures |
 | Technical PDF report | Not started; prepare from final implementation and the student's own analysis | Required sections, figures, references and appendices |
 | Version control | Public repository created and progressive commits pushed to `main` | [Repository and history](https://github.com/sahan243/gather-flutter-app) |
