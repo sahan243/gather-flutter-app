@@ -9,6 +9,7 @@ Maintain this file while developing. The assessment brief requires a final **Ack
 - AI drafted the initial screen map, architecture, UI code, local SQLite store, sync queue, and Node.js REST API. AI also formatted the Dart code, resolved a compile error, generated Flutter platform scaffolding, and compiled a local Android debug APK.
 - AI proposed and implemented a same-day plan reminder in the add/edit form. The student should review whether this feature fits the app and be able to explain its date comparison and its limitation (there are no plan times or durations).
 - AI updated My plans to sort saved plans by date, with the nearest dates first.
+- AI added a configurable API data directory so a deployment can use a mounted persistent volume, and documented the remaining hosting and access-control considerations.
 - AI wrote the repository README, requirements map, screen-flow notes, architecture notes, and local development instructions.
 
 ## Student review still needed

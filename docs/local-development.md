@@ -11,6 +11,7 @@ The Android emulator uses `10.0.2.2` to reach services on the host computer. The
 
 - For an iOS simulator or physical Android phone, set `API_BASE_URL` to a reachable host address. A physical phone and development computer must be able to reach each other on the network.
 - A distributable APK needs a hosted HTTPS API endpoint and a release signing key. The project currently has a local Node API and the Flutter template's debug signing configuration; neither is suitable as a public deployment setup.
+- The API now accepts `DATA_DIR` for a host-mounted persistent data directory and `PORT` for the assigned service port. Its current API has no authentication or per-user data separation, so public hosting requires a suitable access-control approach before it can store real personal plans.
 - Build the final APK after the hosted endpoint is available: `flutter build apk --release --dart-define=API_BASE_URL=https://<hosted-api>/api`.
 
 ## Current build state

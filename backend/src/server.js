@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const dataDirectory = join(here, '..', 'data');
+const dataDirectory = process.env.DATA_DIR ?? join(here, '..', 'data');
 const plansPath = join(dataDirectory, 'plans.json');
 const port = Number(process.env.PORT ?? 3000);
 

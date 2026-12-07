@@ -6,7 +6,7 @@ This file translates the attached CI6330 Coursework 2 brief into a working check
 |---|---|---|
 | Entertainment and Lifestyle area | Local events and personal plans app | Explain the relationship to the assigned area |
 | Five functional screens minimum | Dashboard, Discover, Event details, My plans, Add/Edit plan | Wireframes and final screenshots |
-| Backend integration | Local Node.js REST API and Flutter plan/events clients are implemented; public HTTPS hosting and durable production persistence remain open | Endpoint descriptions and selected code snippets |
+| Backend integration | Local Node.js REST API and Flutter plan/events clients are implemented; `DATA_DIR` supports mounted persistent storage; public HTTPS hosting and access control remain open | Endpoint descriptions and selected code snippets |
 | CRUD operations | Add/edit/delete flow uses matching client queue and server CRUD endpoints | Functional test cases and API evidence |
 | Offline feature | SQLite stores plans and pending POST/PUT/DELETE operations for later retry | Offline/online flow diagram and sync evidence |
 | State management | Riverpod AsyncNotifier reads the repository and exposes plan state | Explain providers and data flow |

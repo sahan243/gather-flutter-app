@@ -11,6 +11,7 @@ npm start
 ```
 
 The service listens on port `3000` by default. Set `PORT` to use another port.
+By default, plan data is stored in `backend/data/plans.json`. Set `DATA_DIR` to use a mounted persistent directory, for example `DATA_DIR=/var/data`.
 
 ## Endpoints
 
@@ -24,3 +25,7 @@ The service listens on port `3000` by default. Set `PORT` to use another port.
 | DELETE | `/api/plans/:id` | Delete a saved plan |
 
 Plan fields are `id`, `title`, `venue`, `startsAt`, and optional `eventId`. Requests with missing or invalid title, venue, or date are rejected with HTTP 422. This prototype has no authentication and is intended for development until deployed behind an appropriate service configuration.
+
+## Hosting preparation
+
+The API can use a host-provided persistent volume by setting `DATA_DIR` to the volume mount path. Set `PORT` to the port supplied by the hosting service. Use a host that provides HTTPS in front of the service and persistent storage for plan data. The API currently has no authentication or per-user data separation, so it is not suitable for storing private plans on a public service as-is.
