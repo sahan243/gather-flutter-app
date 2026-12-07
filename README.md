@@ -38,4 +38,4 @@ The app screen scaffold, REST API, SQLite local-first plan storage, sync queue, 
 
 ## Repository
 
-The local Git repository is intended to be connected to the `sahan243` GitHub account after GitHub access is available.
+Public source repository: [sahan243/gather-flutter-app](https://github.com/sahan243/gather-flutter-app). The `main` branch contains the progressive coursework development history.
