@@ -1,25 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'event.dart';
 import 'event_details_screen.dart';
+import 'events_provider.dart';
 
-class DiscoverScreen extends StatefulWidget {
+class DiscoverScreen extends ConsumerStatefulWidget {
   const DiscoverScreen({super.key});
 
   @override
-  State<DiscoverScreen> createState() => _DiscoverScreenState();
+  ConsumerState<DiscoverScreen> createState() => _DiscoverScreenState();
 }
 
-class _DiscoverScreenState extends State<DiscoverScreen> {
+class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
   String _query = '';
 
   @override
   Widget build(BuildContext context) {
-    final events = sampleEvents.where((event) {
-      final text = '${event.title} ${event.category} ${event.venue}'.toLowerCase();
-      return text.contains(_query.toLowerCase());
-    }).toList();
-
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
       children: [
@@ -35,20 +32,39 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           ),
         ),
         const SizedBox(height: 18),
-        ...events.map((event) => Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: _EventCard(
-            event: event,
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => EventDetailsScreen(event: event)),
-            ),
+        ref.watch(eventsProvider).when(
+          loading: () => const Padding(
+            padding: EdgeInsets.all(28),
+            child: Center(child: CircularProgressIndicator()),
           ),
-        )),
-        if (events.isEmpty)
-          const Padding(
+          error: (_, __) => const Padding(
             padding: EdgeInsets.all(24),
-            child: Center(child: Text('No events match that search.')),
+            child: Center(child: Text('Events are unavailable right now.')),
           ),
+          data: (catalogue) {
+            final events = catalogue.where((event) {
+              final text = '${event.title} ${event.category} ${event.venue}'.toLowerCase();
+              return text.contains(_query.toLowerCase());
+            }).toList();
+            if (events.isEmpty) {
+              return const Padding(
+                padding: EdgeInsets.all(24),
+                child: Center(child: Text('No events match that search.')),
+              );
+            }
+            return Column(
+              children: events.map((event) => Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: _EventCard(
+                  event: event,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => EventDetailsScreen(event: event)),
+                  ),
+                ),
+              )).toList(),
+            );
+          },
+        ),
       ],
     );
   }

@@ -14,7 +14,7 @@ Navigation uses a Material 3 bottom bar for Dashboard, Discover, and My plans. E
 
 ## Data flow
 
-The UI reads state from Riverpod. The plans controller uses a repository; the repository writes first to SQLite and queues mutations for the REST API. The app retries at startup, after local changes, when it returns to the foreground, and from the sync action on My plans. This gives the interface a local data source while offline and a retry point when the server becomes reachable.
+The UI reads state from Riverpod. Discover fetches the event catalogue from the REST API and falls back to sample events when the server is unavailable. The plans controller uses a repository; the repository writes first to SQLite and queues mutations for the REST API. The app retries at startup, after local changes, when it returns to the foreground, and from the sync action on My plans. This gives the interface a local data source while offline and a retry point when the server becomes reachable.
 
 ```text
 Screens → Riverpod AsyncNotifier → Plan repository → SQLite cache / sync queue

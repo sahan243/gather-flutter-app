@@ -14,9 +14,18 @@ class Event {
   final String venue;
   final DateTime startsAt;
   final String description;
+
+  factory Event.fromJson(Map<String, dynamic> json) => Event(
+        id: json['id'] as String,
+        title: json['title'] as String,
+        category: json['category'] as String,
+        venue: json['venue'] as String,
+        startsAt: DateTime.parse(json['startsAt'] as String).toLocal(),
+        description: json['description'] as String,
+      );
 }
 
-const sampleEvents = <Event>[
+final sampleEvents = <Event>[
   Event(
     id: 'event-1',
     title: 'Open-air film night',

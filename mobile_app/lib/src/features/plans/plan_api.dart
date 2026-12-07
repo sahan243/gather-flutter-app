@@ -32,7 +32,14 @@ class PlanApi {
     final data = _decode(response, expectedStatus: 200);
     final list = data['data'];
     if (list is! List) throw const PlanApiException('The server returned an invalid plans response.');
-    return list.map((item) => Plan.fromJson(Map<String, dynamic>.from(item as Map))).toList();
+    try {
+      return list.map((item) {
+        if (item is! Map) throw const FormatException('Plan record is not an object.');
+        return Plan.fromJson(Map<String, dynamic>.from(item));
+      }).toList();
+    } catch (_) {
+      throw const PlanApiException('The server returned an invalid plan record.');
+    }
   }
 
   Future<void> apply(SyncMutation mutation) async {

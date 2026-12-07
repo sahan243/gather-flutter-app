@@ -18,7 +18,8 @@ class LocalPlanStore {
   Database? _database;
 
   Future<Database> get _db async {
-    if (_database case final database?) return database;
+    final current = _database;
+    if (current != null) return current;
     final path = p.join(await getDatabasesPath(), 'gather.db');
     return _database = await openDatabase(
       path,

@@ -18,7 +18,7 @@ Flutter screens
 | Domain | `plan.dart`, `event.dart` | Represent plans and event catalogue records |
 | Data/repository | `plan_repository.dart` | Save locally first and coordinate queued remote synchronisation |
 | Local data | `local_plan_store.dart` | Persist plans and retryable mutation queue in SQLite |
-| Remote data | `plan_api.dart` | Call REST endpoints with timeouts, HTTP status checks, and JSON shape validation |
+| Remote data | `plan_api.dart`, `events_provider.dart` | Read and write REST resources with timeouts, status checks, and response-shape validation; Discover falls back to sample event data offline |
 | Backend | `backend/src/server.js` | Serve sample events and plan CRUD endpoints; validate input and persist plans |
 
 ## Plan fields

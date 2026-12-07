@@ -29,7 +29,7 @@ class PlanRepository {
         }
         await _local.mergeRemotePlans(await _api.getPlans());
         completer.complete(true);
-      } on Exception {
+      } catch (_) {
         completer.complete(false);
       }
     });
