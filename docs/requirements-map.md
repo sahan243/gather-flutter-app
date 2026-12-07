@@ -6,16 +6,16 @@ This file translates the attached CI6330 Coursework 2 brief into a working check
 |---|---|---|
 | Entertainment and Lifestyle area | Local events and personal plans app | Explain the relationship to the assigned area |
 | Five functional screens minimum | Dashboard, Discover, Event details, My plans, Add/Edit plan | Wireframes and final screenshots |
-| Backend integration | REST API in `backend/`; Flutter repository communicates with plan endpoints | Endpoint descriptions and selected code snippets |
+| Backend integration | Local Node.js REST API and Flutter plan/events clients are implemented; public HTTPS hosting remains open | Endpoint descriptions and selected code snippets |
 | CRUD operations | Add/edit/delete flow uses matching client queue and server CRUD endpoints | Functional test cases and API evidence |
 | Offline feature | SQLite stores plans and pending POST/PUT/DELETE operations for later retry | Offline/online flow diagram and sync evidence |
 | State management | Riverpod AsyncNotifier reads the repository and exposes plan state | Explain providers and data flow |
 | Architecture separation | UI, state/business logic, repository, local database, API client | Architecture diagram and folder explanations |
 | Custom component | Reusable event cards and plan tiles are implemented as app widgets | Screenshot and brief explanation of their purpose |
 | Validation and error handling | Validate plan fields and handle API/network failures | Test cases for invalid input and failures |
-| Technical PDF report | Prepare after implementation and testing | Required sections, figures, references and appendices |
-| Version control | Use progressive, meaningful Git commits | Repository history |
-| Release APK and presentation | Release APK needs a hosted HTTPS API and signing key; presentation not started | Google Drive links with required sharing access |
+| Technical PDF report | Not started; prepare from final implementation and the student's own analysis | Required sections, figures, references and appendices |
+| Version control | Public repository created and progressive commits pushed to `main` | [Repository and history](https://github.com/sahan243/gather-flutter-app) |
+| Release APK and presentation | Android debug APK compiled; release needs a hosted HTTPS API and release signing; presentation not started | Google Drive links with required sharing access |
 
 ## Decisions still to make during implementation
 
