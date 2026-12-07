@@ -28,7 +28,7 @@ This is a starting scope. The feature choices and final project idea should be r
 - REST backend for persistent server data and CRUD operations.
 - Repository layer to choose local or remote data paths and synchronise pending changes.
 
-The screen scaffold, REST API, SQLite local-first plan storage, sync queue, and a visible sync status are in `mobile_app/` and `backend/`. Discover reads events from the API and uses bundled sample events as an offline fallback. Remaining work includes platform setup and running the app on a device. Flutter and Dart are not installed in the current workspace, so Flutter commands cannot be run here until an SDK is made available.
+The app screen scaffold, REST API, SQLite local-first plan storage, sync queue, and visible sync status are in `mobile_app/` and `backend/`. Discover reads events from the API and uses bundled sample events as an offline fallback. Android/iOS platform files are generated, and a debug APK has compiled. A release APK still needs a hosted HTTPS API and release signing configuration.
 
 ## Coursework details
 

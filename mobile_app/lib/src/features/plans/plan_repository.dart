@@ -6,8 +6,8 @@ import 'plan_api.dart';
 
 class PlanRepository {
   PlanRepository({required LocalPlanStore local, required PlanApi api})
-      : _local = local,
-        _api = api;
+    : _local = local,
+      _api = api;
 
   final LocalPlanStore _local;
   final PlanApi _api;

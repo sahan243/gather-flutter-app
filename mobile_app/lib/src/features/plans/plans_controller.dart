@@ -46,7 +46,7 @@ class PlansController extends AsyncNotifier<List<Plan>> {
     unawaited(_syncAndReload(repository));
   }
 
-  Future<void> update(Plan plan) => add(plan);
+  Future<void> updatePlan(Plan plan) => add(plan);
 
   Future<void> remove(String id) async {
     final repository = ref.read(planRepositoryProvider);

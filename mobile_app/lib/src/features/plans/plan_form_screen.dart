@@ -46,20 +46,29 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Text('Keep the details together.', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+            Text(
+              'Keep the details together.',
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 20),
             TextFormField(
               controller: _title,
               decoration: const InputDecoration(labelText: 'Plan name'),
               textCapitalization: TextCapitalization.sentences,
-              validator: (value) => value == null || value.trim().isEmpty ? 'Enter a plan name' : null,
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? 'Enter a plan name'
+                  : null,
             ),
             const SizedBox(height: 14),
             TextFormField(
               controller: _venue,
               decoration: const InputDecoration(labelText: 'Place'),
               textCapitalization: TextCapitalization.words,
-              validator: (value) => value == null || value.trim().isEmpty ? 'Enter a place' : null,
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? 'Enter a place'
+                  : null,
             ),
             const SizedBox(height: 14),
             Card(
@@ -107,7 +116,7 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
     if (existing == null) {
       await controller.add(plan);
     } else {
-      await controller.update(plan);
+      await controller.updatePlan(plan);
     }
     if (!mounted) return;
     Navigator.of(context).pop();

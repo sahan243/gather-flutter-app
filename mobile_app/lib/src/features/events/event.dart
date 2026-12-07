@@ -16,13 +16,13 @@ class Event {
   final String description;
 
   factory Event.fromJson(Map<String, dynamic> json) => Event(
-        id: json['id'] as String,
-        title: json['title'] as String,
-        category: json['category'] as String,
-        venue: json['venue'] as String,
-        startsAt: DateTime.parse(json['startsAt'] as String).toLocal(),
-        description: json['description'] as String,
-      );
+    id: json['id'] as String,
+    title: json['title'] as String,
+    category: json['category'] as String,
+    venue: json['venue'] as String,
+    startsAt: DateTime.parse(json['startsAt'] as String).toLocal(),
+    description: json['description'] as String,
+  );
 }
 
 final sampleEvents = <Event>[

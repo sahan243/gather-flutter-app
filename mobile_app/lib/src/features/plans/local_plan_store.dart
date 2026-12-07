@@ -6,7 +6,12 @@ import 'package:sqflite/sqflite.dart';
 import 'plan.dart';
 
 class SyncMutation {
-  const SyncMutation({required this.id, required this.planId, required this.method, this.body});
+  const SyncMutation({
+    required this.id,
+    required this.planId,
+    required this.method,
+    this.body,
+  });
 
   final int id;
   final String planId;
@@ -67,22 +72,23 @@ class LocalPlanStore {
         whereArgs: [plan.id],
         limit: 1,
       );
-      final newOnServer = current.isEmpty || current.first['sync_state'] == 'pending_create';
+      final newOnServer =
+          current.isEmpty || current.first['sync_state'] == 'pending_create';
       final method = newOnServer ? 'POST' : 'PUT';
 
-      await txn.insert(
-        'plans',
-        {
-          'id': plan.id,
-          'title': plan.title,
-          'venue': plan.venue,
-          'starts_at': plan.startsAt.toUtc().toIso8601String(),
-          'event_id': plan.eventId,
-          'sync_state': newOnServer ? 'pending_create' : 'pending_update',
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
+      await txn.insert('plans', {
+        'id': plan.id,
+        'title': plan.title,
+        'venue': plan.venue,
+        'starts_at': plan.startsAt.toUtc().toIso8601String(),
+        'event_id': plan.eventId,
+        'sync_state': newOnServer ? 'pending_create' : 'pending_update',
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+      await txn.delete(
+        'sync_queue',
+        where: 'plan_id = ?',
+        whereArgs: [plan.id],
       );
-      await txn.delete('sync_queue', where: 'plan_id = ?', whereArgs: [plan.id]);
       await txn.insert('sync_queue', {
         'plan_id': plan.id,
         'method': method,
@@ -109,7 +115,12 @@ class LocalPlanStore {
         return;
       }
 
-      await txn.update('plans', {'sync_state': 'pending_delete'}, where: 'id = ?', whereArgs: [id]);
+      await txn.update(
+        'plans',
+        {'sync_state': 'pending_delete'},
+        where: 'id = ?',
+        whereArgs: [id],
+      );
       await txn.delete('sync_queue', where: 'plan_id = ?', whereArgs: [id]);
       await txn.insert('sync_queue', {'plan_id': id, 'method': 'DELETE'});
     });
@@ -118,12 +129,14 @@ class LocalPlanStore {
   Future<List<SyncMutation>> pendingMutations() async {
     final rows = await (await _db).query('sync_queue', orderBy: 'id ASC');
     return rows
-        .map((row) => SyncMutation(
-              id: row['id'] as int,
-              planId: row['plan_id'] as String,
-              method: row['method'] as String,
-              body: row['body'] as String?,
-            ))
+        .map(
+          (row) => SyncMutation(
+            id: row['id'] as int,
+            planId: row['plan_id'] as String,
+            method: row['method'] as String,
+            body: row['body'] as String?,
+          ),
+        )
         .toList();
   }
 
@@ -132,9 +145,18 @@ class LocalPlanStore {
     await db.transaction((txn) async {
       await txn.delete('sync_queue', where: 'id = ?', whereArgs: [mutation.id]);
       if (mutation.method == 'DELETE') {
-        await txn.delete('plans', where: 'id = ?', whereArgs: [mutation.planId]);
+        await txn.delete(
+          'plans',
+          where: 'id = ?',
+          whereArgs: [mutation.planId],
+        );
       } else {
-        await txn.update('plans', {'sync_state': 'synced'}, where: 'id = ?', whereArgs: [mutation.planId]);
+        await txn.update(
+          'plans',
+          {'sync_state': 'synced'},
+          where: 'id = ?',
+          whereArgs: [mutation.planId],
+        );
       }
     });
   }
@@ -151,18 +173,14 @@ class LocalPlanStore {
           limit: 1,
         );
         if (local.isNotEmpty && local.first['sync_state'] != 'synced') continue;
-        await txn.insert(
-          'plans',
-          {
-            'id': plan.id,
-            'title': plan.title,
-            'venue': plan.venue,
-            'starts_at': plan.startsAt.toUtc().toIso8601String(),
-            'event_id': plan.eventId,
-            'sync_state': 'synced',
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
+        await txn.insert('plans', {
+          'id': plan.id,
+          'title': plan.title,
+          'venue': plan.venue,
+          'starts_at': plan.startsAt.toUtc().toIso8601String(),
+          'event_id': plan.eventId,
+          'sync_state': 'synced',
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
       }
     });
   }
@@ -173,10 +191,10 @@ class LocalPlanStore {
   }
 
   Plan _planFromRow(Map<String, Object?> row) => Plan(
-        id: row['id'] as String,
-        title: row['title'] as String,
-        venue: row['venue'] as String,
-        startsAt: DateTime.parse(row['starts_at'] as String).toLocal(),
-        eventId: row['event_id'] as String?,
-      );
+    id: row['id'] as String,
+    title: row['title'] as String,
+    venue: row['venue'] as String,
+    startsAt: DateTime.parse(row['starts_at'] as String).toLocal(),
+    eventId: row['event_id'] as String?,
+  );
 }

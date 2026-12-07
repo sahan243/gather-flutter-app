@@ -10,7 +10,7 @@ Initial Flutter UI stage for the local events and personal plans coursework app.
 - The app retries synchronisation on startup, after a local change, when it resumes, and from the My plans sync action.
 - Discover reads the event catalogue from the backend and falls back to bundled sample events offline.
 
-The current workspace does not have the Flutter SDK. Once installed, create the Android and iOS platform folders from this directory with `flutter create --platforms=android,ios .`, then fetch packages and run the app. Dependencies are pinned to compatible major versions: Riverpod for state management, `http` for REST calls, and SQLite via `sqflite` for offline persistence.
+The Android and iOS platform folders have been generated. Flutter 3.50.0 was installed under `/private/tmp` for this build session and is not on the system PATH. On another machine, install Flutter, then run `flutter pub get`. Dependencies are pinned to compatible major versions: Riverpod for state management, `http` for REST calls, and SQLite via `sqflite` for offline persistence.
 
 ## API address
 

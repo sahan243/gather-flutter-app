@@ -9,26 +9,33 @@ class OverviewScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final plans = ref.watch(plansProvider).when(
-      data: (value) => value,
-      loading: () => const [],
-      error: (_, __) => const [],
-    );
+    final plans = ref
+        .watch(plansProvider)
+        .when(
+          data: (value) => value,
+          loading: () => const [],
+          error: (_, __) => const [],
+        );
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
       children: [
-        Text('GATHER', style: Theme.of(context).textTheme.labelLarge?.copyWith(
-          letterSpacing: 2,
-          fontWeight: FontWeight.w800,
-          color: Theme.of(context).colorScheme.primary,
-        )),
+        Text(
+          'GATHER',
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            letterSpacing: 2,
+            fontWeight: FontWeight.w800,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+        ),
         const SizedBox(height: 18),
-        Text('Make room for\nsomething fun.',
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              height: 1.08,
-            )),
+        Text(
+          'Make room for\nsomething fun.',
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+            height: 1.08,
+          ),
+        ),
         const SizedBox(height: 20),
         Card(
           child: Padding(
@@ -36,7 +43,12 @@ class OverviewScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${plans.length}', style: Theme.of(context).textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.bold)),
+                Text(
+                  '${plans.length}',
+                  style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 4),
                 const Text('events in your plans'),
               ],
@@ -47,7 +59,12 @@ class OverviewScreen extends ConsumerWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Coming up', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+            Text(
+              'Coming up',
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            ),
             TextButton(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const DiscoverScreen()),
@@ -60,20 +77,30 @@ class OverviewScreen extends ConsumerWidget {
           const Card(
             child: Padding(
               padding: EdgeInsets.all(18),
-              child: Text('Your saved plans will appear here. Browse events to get started.'),
+              child: Text(
+                'Your saved plans will appear here. Browse events to get started.',
+              ),
             ),
           )
         else
-          ...plans.take(3).map((plan) => Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Card(
-              child: ListTile(
-                leading: const CircleAvatar(child: Icon(Icons.event_outlined)),
-                title: Text(plan.title),
-                subtitle: Text('${plan.venue} · ${_dateLabel(plan.startsAt)}'),
+          ...plans
+              .take(3)
+              .map(
+                (plan) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Card(
+                    child: ListTile(
+                      leading: const CircleAvatar(
+                        child: Icon(Icons.event_outlined),
+                      ),
+                      title: Text(plan.title),
+                      subtitle: Text(
+                        '${plan.venue} · ${_dateLabel(plan.startsAt)}',
+                      ),
+                    ),
+                  ),
+                ),
               ),
-            ),
-          )),
       ],
     );
   }

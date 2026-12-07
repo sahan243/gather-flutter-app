@@ -12,7 +12,8 @@ class EventDetailsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final date = '${event.startsAt.day}/${event.startsAt.month}/${event.startsAt.year}';
+    final date =
+        '${event.startsAt.day}/${event.startsAt.month}/${event.startsAt.year}';
 
     return Scaffold(
       appBar: AppBar(title: const Text('Event details')),
@@ -28,29 +29,51 @@ class EventDetailsScreen extends ConsumerWidget {
                 color: Theme.of(context).colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(24),
               ),
-              child: Icon(Icons.local_activity_outlined, size: 64, color: Theme.of(context).colorScheme.primary),
+              child: Icon(
+                Icons.local_activity_outlined,
+                size: 64,
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
             const SizedBox(height: 22),
-            Text(event.category.toUpperCase(), style: Theme.of(context).textTheme.labelLarge?.copyWith(letterSpacing: 1, color: Theme.of(context).colorScheme.primary)),
+            Text(
+              event.category.toUpperCase(),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                letterSpacing: 1,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
             const SizedBox(height: 8),
-            Text(event.title, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+            Text(
+              event.title,
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 18),
             _DetailLine(icon: Icons.calendar_month_outlined, text: date),
             _DetailLine(icon: Icons.place_outlined, text: event.venue),
             const SizedBox(height: 18),
-            Text(event.description, style: Theme.of(context).textTheme.bodyLarge),
+            Text(
+              event.description,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
             const Spacer(),
             SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
                 onPressed: () async {
-                  await ref.read(plansProvider.notifier).add(Plan(
-                    id: DateTime.now().microsecondsSinceEpoch.toString(),
-                    title: event.title,
-                    venue: event.venue,
-                    startsAt: event.startsAt,
-                    eventId: event.id,
-                  ));
+                  await ref
+                      .read(plansProvider.notifier)
+                      .add(
+                        Plan(
+                          id: DateTime.now().microsecondsSinceEpoch.toString(),
+                          title: event.title,
+                          venue: event.venue,
+                          startsAt: event.startsAt,
+                          eventId: event.id,
+                        ),
+                      );
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Added to My plans')),
@@ -75,7 +98,9 @@ class _DetailLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Row(children: [Icon(icon, size: 20), const SizedBox(width: 10), Text(text)]),
-      );
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(
+      children: [Icon(icon, size: 20), const SizedBox(width: 10), Text(text)],
+    ),
+  );
 }

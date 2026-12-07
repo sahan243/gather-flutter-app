@@ -32,17 +32,25 @@ class MyPlansScreen extends ConsumerWidget {
               width: double.infinity,
               color: Theme.of(context).colorScheme.secondaryContainer,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              child: const Text('Changes are saved on this device and will sync when online.'),
+              child: const Text(
+                'Changes are saved on this device and will sync when online.',
+              ),
             ),
           Expanded(
             child: plansState.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, __) => const Center(child: Text('Saved plans could not be loaded.')),
+              error: (_, __) =>
+                  const Center(child: Text('Saved plans could not be loaded.')),
               data: (plans) => plans.isEmpty
-                  ? const Center(child: Padding(
-                      padding: EdgeInsets.all(28),
-                      child: Text('No saved plans yet. Discover an event or add a plan of your own.', textAlign: TextAlign.center),
-                    ))
+                  ? const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(28),
+                        child: Text(
+                          'No saved plans yet. Discover an event or add a plan of your own.',
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    )
                   : ListView.separated(
                       padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
                       itemCount: plans.length,
@@ -51,10 +59,13 @@ class MyPlansScreen extends ConsumerWidget {
                         final plan = plans[index];
                         return _PlanTile(
                           plan: plan,
-                          onEdit: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                            builder: (_) => PlanFormScreen(existing: plan),
-                          )),
-                          onDelete: () => ref.read(plansProvider.notifier).remove(plan.id),
+                          onEdit: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => PlanFormScreen(existing: plan),
+                            ),
+                          ),
+                          onDelete: () =>
+                              ref.read(plansProvider.notifier).remove(plan.id),
                         );
                       },
                     ),
@@ -63,9 +74,9 @@ class MyPlansScreen extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-          builder: (_) => const PlanFormScreen(),
-        )),
+        onPressed: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const PlanFormScreen())),
         icon: const Icon(Icons.add),
         label: const Text('Add plan'),
       ),
@@ -74,7 +85,11 @@ class MyPlansScreen extends ConsumerWidget {
 }
 
 class _PlanTile extends StatelessWidget {
-  const _PlanTile({required this.plan, required this.onEdit, required this.onDelete});
+  const _PlanTile({
+    required this.plan,
+    required this.onEdit,
+    required this.onDelete,
+  });
 
   final Plan plan;
   final VoidCallback onEdit;
@@ -82,19 +97,24 @@ class _PlanTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-        child: ListTile(
-          contentPadding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-          leading: const CircleAvatar(child: Icon(Icons.event_note_outlined)),
-          title: Text(plan.title, style: const TextStyle(fontWeight: FontWeight.w600)),
-          subtitle: Text('${plan.venue}\n${plan.startsAt.day}/${plan.startsAt.month}/${plan.startsAt.year}'),
-          isThreeLine: true,
-          trailing: PopupMenuButton<String>(
-            onSelected: (action) => action == 'edit' ? onEdit() : onDelete(),
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'edit', child: Text('Edit')),
-              PopupMenuItem(value: 'delete', child: Text('Delete')),
-            ],
-          ),
-        ),
-      );
+    child: ListTile(
+      contentPadding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+      leading: const CircleAvatar(child: Icon(Icons.event_note_outlined)),
+      title: Text(
+        plan.title,
+        style: const TextStyle(fontWeight: FontWeight.w600),
+      ),
+      subtitle: Text(
+        '${plan.venue}\n${plan.startsAt.day}/${plan.startsAt.month}/${plan.startsAt.year}',
+      ),
+      isThreeLine: true,
+      trailing: PopupMenuButton<String>(
+        onSelected: (action) => action == 'edit' ? onEdit() : onDelete(),
+        itemBuilder: (_) => const [
+          PopupMenuItem(value: 'edit', child: Text('Edit')),
+          PopupMenuItem(value: 'delete', child: Text('Delete')),
+        ],
+      ),
+    ),
+  );
 }

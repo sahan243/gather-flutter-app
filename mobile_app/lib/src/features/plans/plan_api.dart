@@ -17,37 +17,54 @@ class PlanApiException implements Exception {
 
 class PlanApi {
   PlanApi({http.Client? client, String? baseUrl})
-      : _client = client ?? http.Client(),
-        _baseUrl = (baseUrl ?? const String.fromEnvironment(
-          'API_BASE_URL',
-          defaultValue: 'http://10.0.2.2:3000/api',
-        )).replaceFirst(RegExp(r'/$'), '');
+    : _client = client ?? http.Client(),
+      _baseUrl =
+          (baseUrl ??
+                  const String.fromEnvironment(
+                    'API_BASE_URL',
+                    defaultValue: 'http://10.0.2.2:3000/api',
+                  ))
+              .replaceFirst(RegExp(r'/$'), '');
 
   final http.Client _client;
   final String _baseUrl;
   static const _timeout = Duration(seconds: 8);
 
   Future<List<Plan>> getPlans() async {
-    final response = await _client.get(Uri.parse('$_baseUrl/plans')).timeout(_timeout);
+    final response = await _client
+        .get(Uri.parse('$_baseUrl/plans'))
+        .timeout(_timeout);
     final data = _decode(response, expectedStatus: 200);
     final list = data['data'];
-    if (list is! List) throw const PlanApiException('The server returned an invalid plans response.');
+    if (list is! List)
+      throw const PlanApiException(
+        'The server returned an invalid plans response.',
+      );
     try {
       return list.map((item) {
-        if (item is! Map) throw const FormatException('Plan record is not an object.');
+        if (item is! Map)
+          throw const FormatException('Plan record is not an object.');
         return Plan.fromJson(Map<String, dynamic>.from(item));
       }).toList();
     } catch (_) {
-      throw const PlanApiException('The server returned an invalid plan record.');
+      throw const PlanApiException(
+        'The server returned an invalid plan record.',
+      );
     }
   }
 
   Future<void> apply(SyncMutation mutation) async {
-    final uri = Uri.parse('$_baseUrl/plans/${Uri.encodeComponent(mutation.planId)}');
+    final uri = Uri.parse(
+      '$_baseUrl/plans/${Uri.encodeComponent(mutation.planId)}',
+    );
     switch (mutation.method) {
       case 'POST':
         final response = await _client
-            .post(Uri.parse('$_baseUrl/plans'), headers: _headers, body: mutation.body)
+            .post(
+              Uri.parse('$_baseUrl/plans'),
+              headers: _headers,
+              body: mutation.body,
+            )
             .timeout(_timeout);
         _decode(response, expectedStatus: 201, alsoAccept: const {200});
         return;
@@ -57,7 +74,11 @@ class PlanApi {
             .timeout(_timeout);
         if (response.statusCode == 404 && mutation.body != null) {
           final retry = await _client
-              .post(Uri.parse('$_baseUrl/plans'), headers: _headers, body: mutation.body)
+              .post(
+                Uri.parse('$_baseUrl/plans'),
+                headers: _headers,
+                body: mutation.body,
+              )
               .timeout(_timeout);
           _decode(retry, expectedStatus: 201, alsoAccept: const {200});
         } else {
@@ -65,7 +86,9 @@ class PlanApi {
         }
         return;
       case 'DELETE':
-        final response = await _client.delete(uri, headers: _headers).timeout(_timeout);
+        final response = await _client
+            .delete(uri, headers: _headers)
+            .timeout(_timeout);
         if (response.statusCode != 404) _decode(response, expectedStatus: 200);
         return;
       default:
@@ -73,7 +96,9 @@ class PlanApi {
     }
   }
 
-  Map<String, String> get _headers => const {'content-type': 'application/json'};
+  Map<String, String> get _headers => const {
+    'content-type': 'application/json',
+  };
 
   Map<String, dynamic> _decode(
     http.Response response, {
@@ -85,8 +110,12 @@ class PlanApi {
     try {
       decoded = jsonDecode(utf8.decode(response.bodyBytes));
     } on FormatException {
-      if (accepted.contains(response.statusCode) && response.body.isEmpty) return const {};
-      throw PlanApiException('The server returned an invalid response.', statusCode: response.statusCode);
+      if (accepted.contains(response.statusCode) && response.body.isEmpty)
+        return const {};
+      throw PlanApiException(
+        'The server returned an invalid response.',
+        statusCode: response.statusCode,
+      );
     }
     if (!accepted.contains(response.statusCode)) {
       final message = decoded is Map && decoded['error'] is String
@@ -95,7 +124,10 @@ class PlanApi {
       throw PlanApiException(message, statusCode: response.statusCode);
     }
     if (decoded is! Map<String, dynamic>) {
-      throw PlanApiException('The server returned an invalid response shape.', statusCode: response.statusCode);
+      throw PlanApiException(
+        'The server returned an invalid response shape.',
+        statusCode: response.statusCode,
+      );
     }
     return decoded;
   }

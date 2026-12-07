@@ -15,7 +15,7 @@ This file translates the attached CI6330 Coursework 2 brief into a working check
 | Validation and error handling | Validate plan fields and handle API/network failures | Test cases for invalid input and failures |
 | Technical PDF report | Prepare after implementation and testing | Required sections, figures, references and appendices |
 | Version control | Use progressive, meaningful Git commits | Repository history |
-| Release APK and presentation | Produce and link in report appendices | Google Drive links with required sharing access |
+| Release APK and presentation | Release APK needs a hosted HTTPS API and signing key; presentation not started | Google Drive links with required sharing access |
 
 ## Decisions still to make during implementation
 
