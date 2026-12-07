@@ -1,0 +1,14 @@
+{
+  "name": "gather-events-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small REST API for the Local Events and Plans coursework app",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

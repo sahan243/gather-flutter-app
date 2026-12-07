@@ -28,7 +28,7 @@ This is a starting scope. The feature choices and final project idea should be r
 - REST backend for persistent server data and CRUD operations.
 - Repository layer to choose local or remote data paths and synchronise pending changes.
 
-The implementation will be built in stages. Flutter and Dart are not installed in the current workspace, so Flutter commands cannot be run here until an SDK is made available.
+The screen scaffold and a first REST API draft are in `mobile_app/` and `backend/`. Plans currently live in memory in the Flutter scaffold; local SQLite persistence and API synchronisation are still to be connected. Flutter and Dart are not installed in the current workspace, so Flutter commands cannot be run here until an SDK is made available.
 
 ## Coursework details
 
